@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#557227">
+<title>Distribuidora Segovia | Lista mayorista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1EC;
+    --surface: #FFFFFF;
+    --ink: #1E1B18;
+    --muted: #78716C;
+    --line: #E7E2DA;
+    --soft: #FAF8F5;
+    --brand: #557227;
+    --brand-dark: #3F561B;
+    --brand-soft: #EEF4E6;
+    --wa: #25D366;
+    --wa-dark: #1EBE5D;
+    --gold: #C68B33;
+    --gold-soft: #FDF6EB;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(30,27,24,.05), 0 6px 20px rgba(30,27,24,.05);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(900px 380px at 50% -120px, rgba(85,114,39,.14), transparent 70%), var(--bg);
+    min-height: 100vh;
+    padding: 24px 16px 150px;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  .wrap { max-width: 480px; margin: 0 auto; display: grid; gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
+  }
+
+  .brand { text-align: center; }
+  .logo {
+    width: 88px; height: 88px; margin: 0 auto 14px; border-radius: 24px;
+    background: var(--brand); display: grid; place-items: center; padding: 10px;
+    box-shadow: 0 8px 20px rgba(85,114,39,.25);
+  }
+  .logo svg { width: 100%; height: 100%; }
+  .brand h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+  .tagline { margin: 6px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .place { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+  .section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .section-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .section-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+
+  .search { position: relative; display: block; }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+  .search input {
+    width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--soft);
+    font: inherit; font-size: 14px; color: var(--ink); outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .search input:focus { border-color: var(--brand); background: #fff; box-shadow: 0 0 0 3px rgba(85,114,39,.12); }
+
+  .groups { display: grid; gap: 10px; margin-top: 14px; }
+  details.group { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+  details.group > summary {
+    list-style: none; cursor: pointer; padding: 13px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 14px; font-weight: 700; background: var(--soft);
+  }
+  details.group > summary::-webkit-details-marker { display: none; }
+  details.group > summary::after {
+    content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); transition: transform .2s; margin-right: 4px; flex-shrink: 0;
+  }
+  details.group[open] > summary::after { transform: rotate(-135deg); }
+  .count { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: auto; margin-right: 8px; white-space: nowrap; }
+  .granel-note { font-size: 11px; color: var(--gold); font-weight: 600; padding: 8px 14px 0; background: #fff; }
+  .items { list-style: none; margin: 0; padding: 8px; display: grid; gap: 6px; }
+
+  .item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 10px 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff;
+  }
+  .item.active { background: var(--brand-soft); border-color: rgba(85,114,39,.45); }
+  .item.sin { opacity: .55; }
+  .item-info { min-width: 0; }
+  .item-name { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .item-price { font-size: 13px; font-weight: 800; color: var(--brand-dark); margin-top: 2px; }
+  .item-price small { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .tag {
+    display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: .06em;
+    padding: 2px 6px; border-radius: 6px; margin-right: 6px; vertical-align: 1px;
+    background: var(--gold-soft); color: #92400E; border: 1px solid #FDE68A;
+  }
+  .sinstock { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+  .stepper { display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 3px; flex-shrink: 0; }
+  .stepper button {
+    width: 30px; height: 30px; border: 0; border-radius: 8px; font-size: 16px; font-weight: 700; line-height: 1;
+    background: transparent; color: var(--ink); transition: background .15s;
+  }
+  .stepper button:hover:not(:disabled) { background: var(--line); }
+  .stepper button.plus { background: var(--brand); color: #fff; }
+  .stepper button.plus:hover:not(:disabled) { background: var(--brand-dark); }
+  .stepper button:disabled { color: #C9C2B8; }
+  .stepper output { min-width: 26px; text-align: center; font-size: 13px; font-weight: 700; }
+
+  .state { text-align: center; padding: 22px 16px; border-radius: 14px; background: var(--soft); border: 1px dashed #D6CFC4; font-size: 13px; color: var(--muted); }
+  .state button { margin-top: 8px; background: none; border: 0; color: var(--brand); font-weight: 700; text-decoration: underline; font-size: 13px; }
+
+  .summary { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .summary-lines { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; max-height: 240px; overflow: auto; }
+  .summary-lines:empty { display: none; }
+  .summary-lines li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .summary-lines li span:last-child { font-weight: 700; white-space: nowrap; }
+  .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .total-row span:first-child { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .total-row strong { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .btn-wa {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--wa); color: #fff; border: 0; border-radius: 14px; padding: 14px 16px;
+    font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px rgba(37,211,102,.25); transition: background .2s, transform .1s;
+  }
+  .btn-wa:hover { background: var(--wa-dark); }
+  .btn-wa:active { transform: scale(.98); }
+  .btn-wa svg { width: 20px; height: 20px; fill: currentColor; }
+  .hint { margin: 10px 0 0; text-align: center; font-size: 12px; font-weight: 600; color: #92400E; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 8px 12px; }
+  .hint[hidden] { display: none; }
+  footer { text-align: center; font-size: 12px; color: #A8A29E; padding-top: 4px; }
+
+  .cart-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(30,27,24,.08);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(110%); transition: transform .3s ease;
+  }
+  .cart-bar.show { transform: none; }
+  .cart-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .cart-info small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .cart-info strong { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+  .btn-wa-small {
+    display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+    background: var(--wa); color: #fff; border: 0; border-radius: 12px; padding: 11px 16px; font-size: 14px; font-weight: 700;
+  }
+  .btn-wa-small:hover { background: var(--wa-dark); }
+  .btn-wa-small svg { width: 16px; height: 16px; fill: currentColor; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="card brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="120" rx="22" fill="#557227"/>
+        <polyline points="20,56 60,16 100,56" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polyline points="20,64 60,24 100,64" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polyline points="25,60 60,95 95,60" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polyline points="20,68 60,32 100,68" fill="none" stroke="#212B66" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        <polyline points="20,68 60,106 100,68" fill="none" stroke="#DF5A68" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        <text x="60" y="70" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="30" letter-spacing="1.5">DS</text>
+      </svg>
+    </div>
+    <h1>Distribuidora Segovia</h1>
+    <p class="tagline">Frutos secos · Mayorista y minorista</p>
+    <p class="place">San Rafael, Mendoza</p>
+  </header>
+
+  <section class="card" aria-labelledby="titulo-lista">
+    <div class="section-head">
+      <div>
+        <h2 id="titulo-lista">Lista de precios</h2>
+        <p>Consulta por bulto cerrado o precio para reventa</p>
+      </div>
+    </div>
+
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="search" placeholder="Buscar: nuez, almendra, pasas…" autocomplete="off" aria-label="Buscar producto">
+    </label>
+
+    <div id="grupos" class="groups"></div>
+
+    <div class="summary">
+      <ul class="summary-lines" id="summary-lines"></ul>
+      <div class="total-row">
+        <span>Total estimado</span>
+        <strong id="total">$0</strong>
+      </div>
+      <button type="button" class="btn-wa" id="btn-order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        Pedir por WhatsApp
+      </button>
+      <p class="hint" id="hint" hidden>Sumá al menos un producto para armar tu pedido.</p>
+    </div>
+  </section>
+
+  <footer>© Distribuidora Segovia · Gracias por elegirnos</footer>
+</main>
+
+<div class="cart-bar" id="cart-bar">
+  <div class="cart-inner">
+    <div class="cart-info">
+      <small id="cart-count">0 ítems</small>
+      <strong id="cart-total">$0</strong>
+    </div>
+    <button type="button" class="btn-wa-small" id="btn-order-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+      Enviar pedido
+    </button>
+  </div>
+</div>
+
+<script>
+  /* =====================================================================
+     CONFIGURACIÓN
+     ===================================================================== */
+  const WHATSAPP = "5492604589567";
+
+  /* Descuentos por volumen para las secciones "Granel" (sobre productos de 1 kg) */
+  const GRANEL_DESCUENTOS = [
+    { desde: 10, pct: 0.22 },
+    { desde: 5,  pct: 0.15 }
+  ];
+
+  /* Datos de la lista del cliente.
+     Cada grupo: { t: título, g: 1 si tiene granel, i: productos }
+     Cada producto: [nombre, precio, sin_stock(0/1), etiqueta, base_kg(0/1)] */
+  const GRUPOS = [{"t":"Novedades y oportunidades","g":0,"i":[["NUEZ MARIPOSA AMBAR X1KG (LLEVANDO 5KG)",10400,0,"OPORTUNIDAD",1],["CAFÉ de ESPECIALIDAD GRANO COLOMBIA",61000,0,"NOVEDAD",0],["CAFÉ de ESPECIALIDAD GRANO BRASIL",58000,0,"NOVEDAD",0],["CAFÉ GRANO COLOMBIA FRUTILLA MORA",65000,0,"NOVEDAD",0],["CAFÉ GRANO BRASIL BLEND (INTENSO)",41500,0,"NOVEDAD",0]]},{"t":"Delicatesen","g":0,"i":[["Acei. Rellena c/jamon Crudo x200gr",5900,0,"",0],["Acei. Rellena c/parmesano x 200gr",5700,0,"",0],["Acei. Rellena c/queso azul x 200gr",5700,0,"",0],["Aceituna Desc V. T0 x330gr",3090,0,"",0],["Aceituna Griega x 1kg",14450,0,"",1],["Aceituna Griega x 330gr",3600,0,"",0],["Aceituna Rellena c/morron x 330gr",5380,0,"",0],["Aceituna Verde T1 x2kg",13500,0,"",0],["Aceituna Rellena x 2kg",21900,0,"",0],["Aceituna Verde T0 x 1kg",13850,0,"",1],["Aceituna Verde T1 x 1kg",8350,0,"",1],["Aceituna Verde T1 X 2kg",13500,0,"",0],["Aceituna Verde T1 x330gr",2940,0,"",0],["Aceituna Verde T0 x330gr",3790,0,"",0],["Aji Dulce x 330gr",2990,0,"",0],["Aji Picante x 330gr",3350,0,"",0],["Berenjena en Escabeche x330gr",3980,0,"",0],["Frasco Aceituna V. T1 x 800gr",3810,0,"",0],["Pasta Aceituna Negra x 200gr",3480,0,"",0],["Pasta de Ajos x200gr",4890,0,"",0],["Pasta V. C/Pimiento Morron x 180gr",3590,0,"",0],["Pasta Verde x200gr",2990,0,"",0],["Pepinillo A. D Condimentado x 330gr",4100,0,"",0],["Pepinillo en vinagre x 330gr",4100,0,"",0],["Pickles Mixtos x 330gr",2990,0,"",0],["Salsa de Aji Picante x 250gr",3980,0,"",0]]},{"t":"Aceite De Oliva","g":0,"i":[["Aceite de Oliva (Vidrio) x250ml",6600,0,"",0],["Aceite de Oliva (Vidrio) x500ml",9980,0,"",0],["Aceite de Oliva x 1lts",18800,0,"",0],["Aceite de Oliva x 2lts",35300,0,"",0],["Aceite de Oliva x 5lts",83400,0,"",0],["Aceto Balsamico x 250ml",3460,0,"",0]]},{"t":"Garrafas","g":0,"i":[["Aceituna Verde T0 x 5kg",43000,0,"",0],["Aceituna Verde T1 x 5kg",26700,0,"",0],["Aceituna Verde T2 x 5kg",23900,0,"",0],["Aceituna Verde Descarozada T1 x5kg",32580,0,"",0],["Aceituna Verde Rodajada x 5kg",29990,0,"",0],["Aceituna Griega x 5kg",54800,0,"",0],["Aceituna Negra Natural T 1 x5kg",39990,0,"",0],["Tarza Aceituna V. T 1 X 60kg",251835,0,"",0],["Tarza Aceituna V. T 1 x 40kg",167900,0,"",0]]},{"t":"Olta Dulces Artesanales","g":0,"i":[["Mermelada de Durazno x450gr",4170,0,"",0],["Mermelada de Damasco x 450gr",4170,0,"",0],["Mermelada de Ciruela x 450gr",4170,0,"",0],["Mermelada de Tomate x 450gr",4170,0,"",0],["Mermelada de Naranja x 450gr",4170,0,"",0],["Jalea de Membrillo x 450gr",4170,0,"",0],["Mermelada de Higo x 450gr",4170,0,"",0],["Higo en Almibar x 450gr",4350,0,"",0],["Dulce de Alcayota x 450gr",4350,0,"",0],["Zapallo en Almibar x 450gr",4350,0,"",0],["Corazon de Alcaucil x450gr",6600,0,"",0],["Mermela de Durazno x 3800gr",27900,0,"",0],["Mermelada de Damasco x 3800gr",27900,0,"",0],["Mermelada de Ciruela x 3800gr",27900,0,"",0],["Mermelada de Naranja x 3800gr",27900,0,"",0],["Mermelada de Higo x 3800gr",29500,0,"",0],["Zapallo en Almibar x 3800gr",29500,0,"",0],["Higo en Almibar x 3800gr",29500,0,"",0],["Dulce de Alcayota x3800gr",29500,0,"",0],["Membrillo Rubio x 1kg",5290,0,"",1],["Pan Azucarado x 600gr",4390,0,"",0],["Membrillo Rubio x 5kg",15400,0,"",0],["Membrillo Comun x 5kg",14400,0,"",0],["Mermelada Repostera x 10kg",25700,0,"",0],["Tomate Triturado x 500gr",1450,0,"",0],["Tomate Triturado x 1kg",1750,0,"",1]]},{"t":"Profecia Dulces","g":0,"i":[["Batata Vainilla x500gr",1850,0,"",0],["Batata de Vainilla x 5kg",16300,0,"",0],["Batata c/chocolate x 5kg",19990,0,"",0],["Batata Vainilla LATA x 5kg",23900,0,"",0],["Batata c/chocolate LATA X 5kg",25900,0,"",0],["Membrillo Bocadito x28u.",10920,0,"",0]]},{"t":"Velilla Alfajor","g":0,"i":[["Maicena Estuche TURISTA x12u",3620,0,"",0],["Maicena x12u.",3620,0,"",0]]},{"t":"Cabo Blanco","g":0,"i":[["Galleta Limón",1420,0,"",0],["Alfajor MAICENA 145GR",1330,0,"",0],["Alfajor BLANCO 145GR",1330,0,"",0],["Alfajor NEGRO X145gr",1330,0,"",0]]},{"t":"Granix","g":1,"i":[["Copo Maíz C/Azúcar",6600,0,"",1],["Copo Maíz S/Azúcar",4880,0,"",1],["Aritos Frutales",7200,0,"",1],["Aritos de Miel",8050,0,"",1],["Naturitos DDL Stevia",15820,0,"",1],["Nutrisoja",6200,0,"",1],["Bananitas",12600,0,"",1]]},{"t":"Maní Snacks","g":1,"i":[["Maní Crudo x1kg",3290,0,"",1],["Mani Salado Tostado x 1kg",3510,0,"",1],["Mani s/sal Tostado x 1kg",3510,0,"",1],["Mani c/oregano Tostado x 1kg",null,1,"",1],["Mani c/pimenton Tostado x 1kg",null,1,"",1],["Pasta de Mani x 10kg",null,1,"",0],["Pasta de Mani x 5kg",21860,0,"",0],["Manteca de Mani c/miel x 450gr",null,1,"",0],["Pasta de Mani natural x 450gr",3400,0,"",0],["Mani c/cascara x 1kg",5800,0,"",1]]},{"t":"Tope De Gama Yogur","g":0,"i":[["Natural x300gr",8260,0,"",0],["Natural x700gr",14420,0,"",0],["Natural Deslactosado x300gr",10650,0,"",0],["Natural Deslactosado x700gr",26320,0,"",0]]},{"t":"Congelados","g":1,"i":[["Arandanos Congelados",16140,0,"",1],["Mix Frutos Rojos (Frutilla-arandanos-frambuesas)",18680,0,"",1],["Frutillas Congeladas",11620,0,"",1]]},{"t":"Frutos Secos - Desecados","g":1,"i":[["Almendra Guara Partida x 1kg",22100,0,"",1],["Almendra Guara Nº 6 x1kg",23360,0,"",1],["Almendra Non Pareil x 1kg",26400,0,"",1],["Arandano Rebanada Deshidratado x1kg",25280,0,"",1],["Avellana Pelada x1kg",38250,0,"",1],["Chip Banana Entero x 1kg",16380,0,"",1],["Castaña de Para x 1kg",25400,0,"",1],["Castaña de Cajú W4 x 1kg",21500,0,"",1],["Ciruela con Carozo Dagen x1kg",9900,0,"",1],["Ciruela Desc. Dagen x 1kg",12850,0,"",1],["Ciruela Desc. Presidente x1kg",17620,0,"",1],["Datiles Argelia x1kg",12620,0,"",1],["Dátiles Egipto x 1kg",9100,0,"",1],["Frutas en Cubos x1kg",12100,0,"",1],["Higo Negro x 1kg",14990,0,"",1],["Maiz Frito x 1kg",18200,0,"",1],["Nuez Cuarto Extra Light x 1kg",16700,0,"",1],["Nuez Mariposa Dorada x 1kg",13800,0,"",1],["Nuez Mariposa Blanca x1kg",17900,0,"",1],["Pasa de Uva Rubia s/semilla x 1kg",8860,0,"",1],["Pasa M. Flame s/semilla x 1kg",5200,0,"",1],["Pasa Morocha Jumbo s/semilla x 1kg",7230,0,"",1],["Pistacho con cascara x 1kg",34300,0,"",1],["Tomate Seco 1ra. A x 1kg",17620,0,"",1],["Nuez Mariposa Pecan x1kg",26400,0,"",1],["Papayita Cubo Multicolor x1kg",7650,0,"",1]]},{"t":"Medallones Desecados","g":1,"i":[["Pera Deshidratada x 1kg",19640,0,"",1],["Medallón Damasco x 1kg",13250,0,"",1],["Medallón Durazno x 1kg",15250,0,"",1]]},{"t":"Mix Frutales-Granolas","g":1,"i":[["Mix Seco x 1kg",21680,0,"",1],["Mix Tropical x 1kg",17140,0,"",1],["Mix Cervecero x 1kg",10200,0,"",1],["Mix Europeo x 1kg",17100,0,"",1],["Mix Frutal x 1kg",12900,0,"",1],["Mix Salado Premium x1kg",13260,0,"",1],["Mix Estandar x1kg (NOVEDAD)",19400,0,"",1],["Mix Patagonico x1kg (NOVEDAD)",21680,0,"",1],["Mix Cuyano (NOVEDAD)",11600,0,"",1],["Mix Vital (NOVEDAD)",24750,0,"",1],["Granola Común x1Kg",8960,0,"",1],["Granola Proteica x1kg (NOVEDAD)",11100,0,"",1],["Granola Crocante x1kg",15420,0,"",1]]},{"t":"Semillas","g":1,"i":[["Mix 4 Semillas x 1kg",3400,0,"",1],["Semilla de Quinoa Importada x1kg",12600,0,"",1],["Semilla de Quinoa Nacional x1kg",9350,0,"",1],["Semilla de Lino Marron x1kg",5090,0,"",1],["Semilla Lino Dorado x 1kg",5980,0,"",1],["Semilla de Chía x 1kg",8800,0,"",1],["Semilla Sesamo Negro x1kg",15200,0,"",1],["Semilla Sesamo Integral x 1kg",4170,0,"",1],["Semilla Sesamo Blanco x1kg",8050,0,"",1],["Semilla Psyllium x1Kg",19460,0,"",1],["Semilla Zapallo x 1kg",22950,0,"",1],["Semilla Girasol Pelado x 1kg",5430,0,"",1],["Semilla Amaranto x1kg",8780,0,"",1],["Semilla Amapola x 1kg",22600,0,"",1],["Semilla Trigo Sarraceno x1kg",8220,0,"",1]]},{"t":"Harinas","g":1,"i":[["Harina de Almendras C/Piel x 1kg",30200,0,"",1],["Harina KETO x1Kg (Almendra-coco-girasol)",18350,0,"",1],["Harina de Coco x 1kg",8900,0,"",1],["Harina de Chia x1Kg",8430,0,"",1],["Harina de Avena x 1kg",3500,0,"",1],["Harina de Lino Marron x 1kg",4850,0,"",1],["Harina Integral x 1kg",1790,0,"",1],["Salvado de Avena x 1kg",2800,0,"",1],["Harina Garbanzo x 1kg",2800,0,"",1],["Harina de Algarroba x 1kg",7950,0,"",1],["Harina de Trigo Sarraceno x 1kg",4700,0,"",1],["PRE MEZCLA PAN \"Libre de Gluten\" x 500gr",4900,0,"",0],["PRE MEZCLA UNIVERSAL \"Libre de Gluten\" x 500gr",4400,0,"",0],["Harina Arroz Integral x 1kg",2200,0,"",1],["Harina Centeno x 1kg",3100,0,"",1],["Harina Girasol x 1kg",5100,0,"",1],["Harina de Lenteja x1kg",4350,0,"",1],["Harina mezcla Saludable x 1kg",4400,0,"",1],["Fecula Mandioca x1kg",3250,0,"",1],["Harina de Arveja x1kg",2780,0,"",1],["Harina Paraguaya Maíz x1kg",2050,0,"",1],["Salvado Trigo Fino x1kg",1850,0,"",1]]},{"t":"Legumbres","g":1,"i":[["Arvejas Enteras x1kg",2150,0,"",1],["Garbanzos Enteros x1kg",3070,0,"",1],["Lenteja x 1kg",3700,0,"",1],["Lentejon x 1kg",4990,0,"",1],["Poroto Alubia x1kg",4100,0,"",1],["Poroto Pallares x1kg",9400,0,"",1],["Poroto Soja x1kg",2150,0,"",1]]},{"t":"Cereales","g":1,"i":[["Avena Instantanea",3500,0,"",1],["Avena Gruesa",3500,0,"",1],["Quinoa Pop Organica",9500,0,"",1],["Quinoa Pop de Algarroba",10240,0,"",1],["Quinoa Pop de Arandano",10240,0,"",1],["Soja Texturizada",3330,0,"",1],["Maiz Pisingallo",2200,0,"",1],["Arroz Yamani Agroecologico",3990,0,"",1],["Cereales Skarchitos c/azúcar",9210,0,"",1],["Cereales Skarchitos s/azúcar",6600,0,"",1],["Aritos Frutales",9800,0,"",1],["Bocadito Avellana",13660,0,"",1],["Bocadito Frutilla",13660,0,"",1],["Bocadito Avena",10500,0,"",1],["Fibritas Total",680,0,"",1],["Trigo Sarraceno Grano",8220,0,"",1],["Trigo Burgol Fino",3400,0,"",1],["Cous Cous",11600,0,"",1]]},{"t":"Reposteria","g":1,"i":[["Cacao Amargo NO Alcalino 100%",32800,0,"",1],["Cacao Amargo Alcalino 80% (Alcalino)",17800,0,"",1],["Cacao Amargo Comun 50% (Alcalino)",16480,0,"",1],["Leche de Coco Polvo",30200,0,"",1],["Chip Chocolate Negro Semi-Amargo",15800,0,"",1],["Chip Chocolate Blanco Semi-Amargo",15800,0,"",1],["Baño Reposteria Semi-Amargo",17400,0,"",1],["Coco Rallado Medium Fat",11400,0,"",1],["Coco Escama",18820,0,"",1],["Azucar Rubia",2630,0,"",1],["Azucar Negra",2630,0,"",1],["Azucar Mascabo",7200,0,"",1],["Polvo de Hornear",7830,0,"",1],["Almidón de Maíz",3100,0,"",1],["Azucar Impalpable",2850,0,"",1],["Canela Molida Sri-Lanka",25200,0,"",1],["Levadura Nutricional",12350,0,"",1],["Gelatina S/Sabor Origen Bobino",25150,0,"",1],["Azucar de Coco",19500,0,"",1],["Stevia en Polvo",27760,0,"",1],["Polvo Eritritol",15400,0,"",1]]},{"t":"Condimentos","g":1,"i":[["Oregano",11700,0,"",1],["Curcuma Molida",15600,0,"",1],["Canela Molida",25200,0,"",1],["Canela Rama",92800,0,"",1],["Jengibre en Polvo",18550,0,"",1],["Clavo de Olor Molido",29900,0,"",1],["Cascarilla Cacao",7300,0,"",1]]},{"t":"Varios","g":1,"i":[["Manzanilla Pura Flor",30920,0,"",1],["Chimichurri",11100,0,"",1],["Flor de Jamaica",21800,0,"",1],["Hierba Te Verde",5500,0,"",1],["Trigo Burgol Fino",3400,0,"",1],["Mostaza Grano",9600,0,"",1],["Aji Molido",10900,0,"",1],["Pimienta Negra Molida",31350,0,"",1],["Aceite de Coco (neutro) x360",7200,0,"",1],["Aceite de Coco (virgen) x360cc",13200,0,"",0],["Aceite de Coco (Neutro) x500cc",9390,0,"",0],["Jugo Arandanos con pulpa x1,5L",3300,0,"",0],["Jugo Menta Jengibre Limon x1,5L",3300,0,"",0],["Aceite de Oregano 70% Carvacrol",16700,0,"",1],["Bicarbonato de Sodio",3100,0,"",1],["Esencia de Vainilla x100gr",1380,0,"",0],["Sal del Himalaya",3650,0,"",1],["Sal Marina Fina",4960,0,"",1],["Stevia Liquida",5260,0,"",1]]},{"t":"Zafran Snacks","g":0,"i":[["Barra Almendra y Coco x 12u.",11160,0,"",0],["Barra Almendra y Arandanos x 12u.",11160,0,"",0],["Barra Caju y Semillas de Zapallo x 12u.",11160,0,"",0],["Barra Mani y Cacao x 12u.",11160,0,"",0],["Barra Manzana y Chia x 12u.",11160,0,"",0],["Barra Chocolate y Quinoa x 12u.",11160,0,"",0],["Barra Nuez y Algarroba x 12u.",11160,0,"",0],["Barra PROTEICA Café x12u.",20650,0,"",0],["Barra PROTEICA Sal Marina x12u.",20650,0,"",0],["Barra PROTEICA Datiles x12u.",20650,0,"",0]]},{"t":"Dulxelitos Snacks","g":0,"i":[["Papas Clasicas x 1kg",13500,0,"",1],["Papas Sab. Pizza x 1kg",14950,0,"",1],["Papas Sab. Jamon Serrano x 1kg",14950,0,"",1],["Tutuca x 1kg",5150,0,"",1],["Palito Salado x 1kg",5530,0,"",1],["Cascaron x 500gr",6500,0,"",0],["Conitos x 800gr",8990,0,"",0],["Chizito Queso x 1kg",4980,0,"",1],["Bolita de Colores x 1kg",6100,0,"",1],["Chizito Orjuela x 1kg",4980,0,"",1],["Aritos de Cebolla x1kg",6500,0,"",1]]},{"t":"Hector Montilla Chocolates","g":0,"i":[["Almendra c/chocolate Negro x 1kg 100% SIN TACC",44300,0,"",1],["Almendra c /chocolate amargo x 1kg 100% SIN TACC",59800,0,"",1],["Cerezas al Marrasquino x 1kg 100% SIN TACC",39900,0,"",1],["Pasas de Uva c/choc Negro x 1kg 100% SIN TACC",28950,0,"",1],["Cascaritas de Naranja x 1kg 100% SIN TACC",30860,0,"",1],["Nuez c/chocolate x 1kg 100% SIN TACC",47950,0,"",1],["Mani c/chocolate Negro x 1kg 100% SIN TACC",25100,0,"",1]]},{"t":"Tau Aderezos","g":0,"i":[["Guacamole x330gr",4580,0,"",0],["Cheddar x 330gr",3990,0,"",0],["Mayonesa Picante x 330gr",3580,0,"",0],["Mayonesa c/ajo x 330gr",3580,0,"",0],["Chimichurri x 330gr",3580,0,"",0],["Caesar x 330gr",3990,0,"",0],["Barbacoa x 330gr",3680,0,"",0],["Mostaza Dulce x 320gr",3990,0,"",0],["Mayonesa c/chimichurri x 300gr",3990,0,"",0],["Ketchup x330gr",3990,0,"",0]]},{"t":"El Abuelo","g":0,"i":[["Miel Blanca x4kg",34500,0,"",0],["Miel Blanca x 500gr (plastico)",4700,0,"",0],["Miel Blanca x 1kg (plastico)",8440,0,"",1],["Miel Blanca x 250gr (plastico)",2700,0,"",0],["Miel Blanca x500gr (Vidrio)",4900,0,"",0]]},{"t":"Suplementos","g":0,"i":[["Proteina GOLDNUTRITION Vegetal 910GR",39200,0,"",0],["Proteina GOLDNUTRITION 100% 910GR",82500,0,"",0],["Proteina STARNUTRITION 100% 910GR",97600,0,"",0],["Proteina ULTRATECHE 100% 910GR",104900,0,"",0],["CREATINA STARNUTRITION Pote x300GR",38100,0,"",0]]}];
+
+  /* ===================================================================== */
+
+  const carrito = {};       // { id: cantidad }
+  let busqueda = "";
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => "$" + Math.round(n).toLocaleString("es-AR");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  /* Identificador estable: grupo-índice-producto */
+  GRUPOS.forEach((g, gi) => g.i.forEach((it, ii) => { it.id = `${gi}-${ii}`; it.grupo = g; }));
+  const PRODUCTOS = {};
+  GRUPOS.forEach(g => g.i.forEach(it => PRODUCTOS[it.id] = it));
+
+  function descuento(item, cant) {
+    if (!item.grupo.g || !item.base_kg_ok) return 0;
+    const d = GRANEL_DESCUENTOS.find(x => cant >= x.desde);
+    return d ? d.pct : 0;
+  }
+  /* Adapta cada producto: base_kg_ok = producto de 1 kg dentro de una sección granel */
+  GRUPOS.forEach(g => g.i.forEach(it => { it.base_kg_ok = !!it[4]; }));
+
+  function precioUnitario(item, cant) {
+    return Math.round(item.p0 * (1 - descuento(item, cant)));
+  }
+  GRUPOS.forEach(g => g.i.forEach(it => { it.p0 = it[1]; it.nombre = it[0]; it.sin = !!it[2]; it.tag = it[3]; }));
+
+  function lineas() {
+    return Object.entries(carrito)
+      .filter(([, cant]) => cant > 0)
+      .map(([id, cant]) => {
+        const it = PRODUCTOS[id];
+        const unit = precioUnitario(it, cant);
+        return { it, cant, unit, subtotal: unit * cant, dto: descuento(it, cant) };
+      });
+  }
+
+  /* ---------- Render ---------- */
+  function itemHTML(it) {
+    const cant = carrito[it.id] || 0;
+    const tagHTML = it.tag ? `<span class="tag">${esc(it.tag)}</span>` : "";
+    if (it.sin) {
+      return `
+        <li class="item sin">
+          <div class="item-info">
+            <div class="item-name">${tagHTML}${esc(it.nombre)}</div>
+            <div class="sinstock">Sin stock</div>
+          </div>
+        </li>`;
+    }
+    return `
+      <li class="item ${cant > 0 ? "active" : ""}">
+        <div class="item-info">
+          <div class="item-name">${tagHTML}${esc(it.nombre)}</div>
+          <div class="item-price">${fmt(it.p0)}</div>
+        </div>
+        <div class="stepper">
+          <button type="button" data-id="${it.id}" data-delta="-1" aria-label="Quitar ${esc(it.nombre)}" ${cant === 0 ? "disabled" : ""}>−</button>
+          <output aria-live="polite">${cant}</output>
+          <button type="button" class="plus" data-id="${it.id}" data-delta="1" aria-label="Agregar ${esc(it.nombre)}">+</button>
+        </div>
+      </li>`;
+  }
+
+  function granelNota(g) {
+    return g.g ? `<div class="granel-note">Granel: desde 5 kg −15% · desde 10 kg −22%</div>` : "";
+  }
+
+  function renderGrupos() {
+    const term = busqueda.toLowerCase();
+    const bloques = [];
+    GRUPOS.forEach(g => {
+      const coincidencias = term
+        ? g.i.filter(it => it.nombre.toLowerCase().includes(term) || g.t.toLowerCase().includes(term))
+        : g.i;
+      if (!coincidencias.length) return;
+      const abierto = term ? "open" : "";
+      bloques.push(`
+        <details class="group" ${abierto}>
+          <summary>${esc(g.t)} <span class="count">${coincidencias.length} prod.</span></summary>
+          ${granelNota(g)}
+          <ul class="items">${coincidencias.map(itemHTML).join("")}</ul>
+        </details>`);
+    });
+
+    if (!bloques.length) {
+      $("grupos").innerHTML = `
+        <div class="state">No encontramos “${esc(busqueda)}”.
+          <div><button type="button" data-clear>Ver toda la lista</button></div>
+        </div>`;
+      return;
+    }
+    $("grupos").innerHTML = bloques.join("");
+  }
+
+  function renderResumen() {
+    const items = lineas();
+    const total = items.reduce((acc, l) => acc + l.subtotal, 0);
+    const unidades = items.reduce((acc, l) => acc + l.cant, 0);
+
+    $("summary-lines").innerHTML = items.map(l => `
+      <li>
+        <span>${l.cant} × ${esc(l.it.nombre)}${l.dto ? ` (−${Math.round(l.dto * 100)}%)` : ""}</span>
+        <span>${fmt(l.subtotal)}</span>
+      </li>`).join("");
+
+    $("total").textContent = fmt(total);
+    $("cart-total").textContent = fmt(total);
+    $("cart-count").textContent = `${unidades} ${unidades === 1 ? "ítem" : "ítems"}`;
+    $("cart-bar").classList.toggle("show", unidades > 0);
+  }
+
+  function render() {
+    renderGrupos();
+    renderResumen();
+  }
+
+  /* ---------- Acciones ---------- */
+  function cambiarCantidad(id, delta) {
+    const nueva = Math.max(0, (carrito[id] || 0) + delta);
+    if (nueva === 0) delete carrito[id];
+    else carrito[id] = nueva;
+    $("hint").hidden = true;
+    render();
+  }
+
+  function enviarPedido() {
+    const items = lineas();
+    if (!items.length) {
+      $("hint").hidden = false;
+      $("hint").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const total = items.reduce((acc, l) => acc + l.subtotal, 0);
+    const detalle = items.map(l =>
+      `• ${l.cant} x ${l.it.nombre}${l.dto ? ` (−${Math.round(l.dto * 100)}%)` : ""} = ${fmt(l.subtotal)}`
+    );
+
+    const mensaje = [
+      "Hola *Distribuidora Segovia* 👋",
+      "Quisiera hacer el siguiente pedido:",
+      "",
+      ...detalle,
+      "",
+      `*Total estimado:* ${fmt(total)}`,
+      "",
+      "¿Me confirman disponibilidad y opciones de retiro o envío? ¡Muchas gracias!"
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+
+  /* ---------- Eventos ---------- */
+  $("search").addEventListener("input", e => {
+    busqueda = e.target.value.trim();
+    renderGrupos();
+  });
+
+  $("grupos").addEventListener("click", e => {
+    if (e.target.closest("[data-clear]")) {
+      busqueda = "";
+      $("search").value = "";
+      render();
+      return;
+    }
+    const btn = e.target.closest("button[data-id]");
+    if (btn && !btn.disabled) {
+      const abiertos = [...document.querySelectorAll("details.group[open]")].map(d => d.querySelector("summary").textContent);
+      cambiarCantidad(btn.dataset.id, Number(btn.dataset.delta));
+      // conserva las secciones abiertas tras re-renderizar
+      document.querySelectorAll("details.group").forEach(d => {
+        if (abiertos.includes(d.querySelector("summary").textContent)) d.open = true;
+      });
+    }
+  });
+
+  $("btn-order").addEventListener("click", enviarPedido);
+  $("btn-order-bar").addEventListener("click", enviarPedido);
+
+  render();
+</script>
+</body>
+</html>
